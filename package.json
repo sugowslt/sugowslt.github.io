@@ -2,7 +2,7 @@
   "name": "sugowslt-github-io",
   "private": false,
   "description": "신재현의 백엔드 개발자 이력서",
-  "homepage": "https://sugowslt.github.io/resume/",
+  "homepage": "https://sugowslt.github.io/",
   "version": "0.2.0",
   "author": "신재현",
   "dependencies": {

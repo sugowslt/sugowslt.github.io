@@ -2,7 +2,7 @@
 
 Gatsby 기반 GitHub Pages 이력서입니다.
 
-- 공개 주소: https://sugowslt.github.io/resume/
+- 공개 주소: https://sugowslt.github.io/
 
 ## 로컬 실행
 

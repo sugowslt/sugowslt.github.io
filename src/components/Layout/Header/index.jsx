@@ -157,7 +157,7 @@ const Header = ({ toggleTheme }) => {
             <Link to="/">{title}</Link>
           </BlogTitle>
           <SubTitle>
-            <Link to="/resume">about</Link>
+            <Link to="/">about</Link>
           </SubTitle>
         </TitleWrapper>
         <Menu>
