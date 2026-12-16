@@ -2,7 +2,7 @@
 
 Gatsby 기반 GitHub Pages 이력서입니다.
 
-- 공개 주소: https://sugowslt.github.io/
+- 공개 주소: https://shinjaehyun.dev
 
 ## 로컬 실행
 
