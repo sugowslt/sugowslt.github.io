@@ -5,21 +5,21 @@ import "./narrative-polish.css";
 const aiReview = {
   roundpost: {
     title: "선점·재시도 시각의 정밀도",
-    use: "Codex와 함께 선점 만료 직전과 재시도 예정 시각을 다루는 테스트를 보강했습니다.",
-    criteria: "PostgreSQL은 시각을 마이크로초 단위로 저장합니다. 현재 시각은 내림하고 만료·재시도 시각은 올려서 선점이 앞당겨지지 않는지 확인했습니다.",
-    check: "로컬 PostgreSQL 17 테스트에서 만료 1ns 전과 만료 시각을 각각 입력했습니다. 만료 전에는 선점할 수 없었고 만료 시각에는 새 토큰이 발급됐습니다. 재시도 작업도 예정 시각 전에는 선점되지 않았습니다.",
+    problem: "PostgreSQL은 시각을 마이크로초 단위로 저장합니다. 만료 1ns 전을 반올림하면 아직 다른 워커가 맡고 있는 작업을 가져갈 수 있었습니다.",
+    method: "로컬 PostgreSQL 17 환경에서 만료 1ns 전과 만료 시각에 같은 작업을 다시 선점해 봤습니다. 재시도 작업도 예정 시각 전후에 대기열의 상태와 실제 선점 결과를 비교했습니다.",
+    decision: "워커가 작업을 일찍 가져가지 않도록 현재 시각은 마이크로초 단위로 내리고 만료·재시도 시각은 올렸습니다. 만료 직전에는 선점이 거절됐고 만료 시각에 새 토큰이 발급됐습니다. 재시도 작업도 예정 시각 전까지 대기 상태를 유지했습니다.",
   },
   settlespan: {
     title: "모니터 재시작 후 정산 누락 추적",
-    use: "Codex와 함께 결제·정산 조회 API가 자정 이후 모두 0건을 반환하는 상황을 회귀 테스트로 만들었습니다.",
-    criteria: "조회 결과가 0건이라는 이유로 추적을 끝내지 않는지 확인했습니다. 수집 성공 지표와 재조회할 날짜를 함께 점검했습니다.",
-    check: "Node.js 18과 24에서 각각 39개 테스트를 통과했습니다. 재시작 후에도 모니터가 같은 날짜를 다시 조회했고 취소 금액이 정산에 반영된 뒤에만 추적을 끝냈습니다.",
+    problem: "자정 이후 결제·정산 조회 API가 모두 0건을 반환하자 모니터가 누락을 0건으로 표시했습니다. 실제로는 취소 한 건이 아직 정산에 반영되지 않은 상태였습니다.",
+    method: "모의 서버가 양쪽 모두 HTTP 200과 빈 배열을 반환할 때 모니터를 재시작했습니다. 수집 성공 지표와 재조회할 날짜를 확인한 뒤 결제 내역을 먼저 복구하고 정산에 취소를 반영했습니다.",
+    decision: "조회 결과가 0건이라는 이유만으로 추적을 끝내지 않도록 했습니다. 재시작 뒤에도 같은 날짜를 다시 조회했고 취소 ID와 금액이 일치한 뒤에만 추적을 끝냈습니다. Node.js 18과 24에서 각각 39개 테스트가 통과했습니다.",
   },
   oddmark: {
     title: "화면 표시값과 계산용 특징의 불일치",
-    use: "Codex와 함께 거래일과 거래 이력의 경계 사례를 테스트로 만들고 Kotlin에서 대조할 특징값을 검토했습니다.",
-    criteria: "화면 표시값이 맞아도 계산용 특징은 틀릴 수 있습니다. 표시값은 유지한 채 특징값만 바꿔서 Kotlin이 거래 이력과 다른 응답을 걸러내는지 확인했습니다.",
-    check: "모의 응답 14종을 한 테스트에 넣었습니다. 모두 HTTP 502를 반환했고 H2의 기존 판정 6건 외에 추가 저장은 0건이었습니다. 실제 HGB 추론 뒤 응답을 바꾼 실험은 별개입니다.",
+    problem: "월요일 이체의 표시값은 그대로 두고 계산용 요일만 화요일로 바꿔도 기존 검사를 통과했습니다. 화면에 표시할 값만 확인해서는 잘못된 판정을 걸러낼 수 없었습니다.",
+    method: "거래 이력과 화면 표시값은 그대로 두고 계산용 특징값만 바꾼 모의 응답 14종을 한 테스트에서 확인했습니다. Kotlin 서버의 응답 코드와 H2에 저장된 판정 건수를 함께 비교했습니다.",
+    decision: "14종 모두 HTTP 502를 반환했고 H2의 기존 판정 6건 외에 추가 저장은 0건이었습니다. 저장을 거부한 뒤에도 재시도가 가능해야 하므로 같은 키로 다시 요청했습니다. 올바른 응답을 받자 한 건만 저장됐습니다. 실제 HGB 추론 실험과는 별개입니다.",
   },
 };
 
@@ -98,12 +98,12 @@ export default function CaseNarrative({ project, children }) {
       </section>
 
       <details className="case-audit" id="case-ai">
-        <summary>AI와 검증한 사례 · {ai.title}</summary>
+        <summary>AI 검증사례 · {ai.title}</summary>
         <div className="case-chapter-content">
           <dl className="case-record">
-            <Record label="함께한 작업">{ai.use}</Record>
-            <Record label="검증 기준">{ai.criteria}</Record>
-            <Record label="테스트 결과" result>{ai.check}</Record>
+            <Record label="문제 설정">{ai.problem}</Record>
+            <Record label="검증 방법">{ai.method}</Record>
+            <Record label="결과와 판단" result>{ai.decision}</Record>
           </dl>
         </div>
       </details>

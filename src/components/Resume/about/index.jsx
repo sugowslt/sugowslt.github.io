@@ -188,11 +188,15 @@ export const About = () => {
           <Role>Junior Backend Developer</Role>
         </Identity>
         <Description>
-          <p>Kotlin·Java와 Spring Boot로 백엔드를 개발합니다.</p>
           <p>
-            웹훅 전송 중 워커가 멈추면 다른 워커가 작업을 이어받도록 구현했습니다.
-            작업을 넘긴 뒤 이전 워커의 실패 기록이 새 워커의 성공 기록을
-            덮어쓰지 못한다는 점을 확인했습니다.
+            안녕하세요, 저는 주니어 백엔드 개발자입니다.
+            <br />
+            Kotlin·Java와 Spring Boot를 중심으로 확장성과 유연성이 높은 백엔드
+            시스템을 구현하고자 합니다.
+            <br />
+            "지속적인 개선이 지연된 완벽보다 낫다." 라는 말처럼,
+            <br />
+            매일매일 꾸준히 성장하기 위해 노력합니다.
           </p>
         </Description>
         <Contact>
