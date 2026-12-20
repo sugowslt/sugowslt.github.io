@@ -1,0 +1,226 @@
+/* A rail's marker occupies its first cell. Controls define the cell height. */
+.demo.case-portfolio [data-rail] {
+  --columns: var(--count);
+  --x: var(--pick);
+  --y: 0;
+  --gutter: 4px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: var(--gutter);
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.demo.case-portfolio [data-rail]::after {
+  content: "";
+  position: absolute;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--case-soft);
+  border: 1px solid var(--case-accent);
+  border-radius: 8px;
+  transform: translate(calc(var(--x) * (100% + var(--gutter))), calc(var(--y) * (100% + var(--gutter))));
+}
+.demo.case-portfolio [data-rail="topics"] {
+  box-shadow: inset 0 -1px var(--case-rule);
+}
+.demo.case-portfolio [data-rail="topics"]::after {
+  border: none;
+  border-radius: 6px 6px 0 0;
+  background: #f5f3fc;
+  box-shadow: inset 0 -2px var(--case-accent);
+}
+.demo.case-portfolio [data-rail="options"] {
+  border-radius: 8px;
+  background: #f5f4f8;
+}
+.demo.case-portfolio [data-rail="amount"] { --gutter: 8px; }
+.demo.case-portfolio [data-rail="list"] {
+  --columns: 1;
+  --x: 0;
+  --y: var(--pick);
+  margin-top: 12px;
+}
+.demo.case-portfolio [data-rail] button:is([type], [aria-pressed], [role]) {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--case-muted);
+  line-height: 1.4;
+  font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.demo.case-portfolio [data-rail]:is([data-rail="topics"], [data-rail="options"]) button {
+  font-size: .875rem;
+  padding: 6px 4px;
+  text-align: center;
+  justify-content: center;
+}
+.demo.case-portfolio [data-rail] button:is([aria-pressed="true"], [aria-selected="true"], [aria-current]) {
+  color: var(--case-accent);
+  font-weight: 700;
+}
+.demo.case-portfolio [data-rail="amount"] button[aria-pressed="false"] {
+  box-shadow: inset 0 0 0 1px var(--case-rule);
+}
+
+@media (max-width: 767px) {
+  .demo.case-portfolio [data-rail="list"] {
+    --columns: var(--count);
+    --x: var(--pick);
+    --y: 0;
+  }
+  .demo.case-portfolio [data-rail="list"][data-count="4"],
+  .demo.case-portfolio [data-rail="topics"][data-count="4"],
+  .demo.case-portfolio [data-rail="options"][data-count="4"] {
+    --columns: 2;
+    --x: var(--pair-column);
+    --y: var(--pair-row);
+  }
+  .demo.case-portfolio [data-rail] button[type] { font-size: .8125rem; }
+}
+@media (max-width: 359px) {
+  .demo.case-portfolio .transactions[data-rail] {
+    --columns: 1;
+    --x: 0;
+    --y: var(--pick);
+  }
+  .demo.case-portfolio .transactions[data-rail] button {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* A filled button advances the replay. Secondary actions keep the same geometry. */
+.demo.case-portfolio :is(.primary-replay-actions button, .controls .next, .rp-playback button, .studio-open, .studio-primary, .studio-reset) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--control-height);
+  padding: 8px 16px;
+  border: 1px solid #776daf;
+  border-radius: var(--control-radius);
+  background: var(--case-paper);
+  color: var(--case-accent);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.demo.case-portfolio :is(.primary-replay-actions button, .controls .next, .rp-playback .rp-next, .studio-primary):enabled {
+  background: var(--case-accent);
+  border-color: var(--case-accent);
+  color: white;
+}
+.demo.case-portfolio .rp-playback .rp-previous { padding-inline: 10px; }
+.demo.case-portfolio .controls .next { margin-top: 16px; width: 100%; }
+.demo.case-portfolio .rp-playback button:disabled {
+  color: var(--case-muted);
+  background: #f5f4f8;
+  border-color: var(--case-rule);
+}
+.demo.case-portfolio :is([data-rail] button, .case-design button, .studio-open):focus-visible {
+  outline: 2px solid var(--case-accent);
+  outline-offset: -3px;
+}
+.demo.case-portfolio :is(.next, .rp-next, .primary-replay-actions button, .studio-primary):focus-visible {
+  outline-color: white;
+  outline-offset: -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .demo.case-portfolio [data-rail] button:not([aria-selected="true"], [aria-current], [aria-pressed="true"]):hover,
+  .demo.case-portfolio :is(.studio-open, .rp-previous:enabled, .studio-reset:enabled):hover {
+    color: var(--case-accent);
+    background: rgb(67 50 176 / 6%);
+  }
+  .demo.case-portfolio :is(.primary-replay-actions button, .controls .next, .rp-playback .rp-next, .studio-primary):enabled:hover {
+    background: var(--action-hover);
+  }
+}
+
+.demo.case-portfolio .case-design .demo-body { display: block; }
+.demo.case-portfolio .case-design > :is(.case-legacy, .demo-actions) {
+  padding-block: 12px;
+  border-top: 1px solid var(--case-rule);
+}
+.demo.case-portfolio .case-design details > summary {
+  color: var(--case-accent);
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.demo.case-portfolio .case-design .engineering { margin-top: 12px; }
+.demo.case-portfolio .engineering [role="tabpanel"] > .console { padding-block: 20px 12px; }
+.demo.case-portfolio .controls .control-heading {
+  display: block;
+  margin: 0 0 8px;
+  font-size: .875rem;
+  color: var(--case-ink);
+}
+.demo.case-portfolio .verification-replay { margin-block: 12px 24px; }
+.demo.case-portfolio .verification-replay h2,
+.demo.case-portfolio .output h2 {
+  color: var(--case-ink);
+  font-size: clamp(1.125rem, 1.75vw, 1.25rem);
+  line-height: 1.4;
+  font-weight: 750;
+  text-wrap: balance;
+}
+.demo.case-portfolio .verification-replay h2 { margin: 20px 0 6px; }
+.demo.case-portfolio .verification-replay .choice { margin-block: 16px; }
+.demo.case-portfolio .notes .case-source-note {
+  border-top: 1px solid var(--case-rule);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.demo.case-portfolio .score-fill { transform-origin: left center; }
+.demo.case-portfolio .score-position {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(-4px calc(100% - 8px) -4px -8px);
+}
+.demo.case-portfolio .score-position .score-dot { left: 0; }
+.demo.case-portfolio .score-measure { overflow: clip; padding-block: 2px; }
+.demo.case-portfolio .score-measure .bounds { font-size: .75rem; color: var(--case-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo.case-portfolio:not(:has(:focus-visible)) [data-rail]::after {
+    transition: transform 220ms var(--bench-move);
+  }
+  .case-portfolio:not(:has(:focus-visible)) :is(.score-fill, .score-position) {
+    transition: transform 240ms var(--bench-ease);
+  }
+  .demo.case-portfolio:not(:has(:focus-visible)) :is(button:enabled, .studio-open) {
+    transition: transform 160ms var(--bench-ease), color 140ms ease-out, background-color 140ms ease-out;
+  }
+  .demo.case-portfolio :is(button:enabled, .studio-open):not(:focus-visible):active {
+    transition-duration: 100ms;
+    transform: scale(.97);
+  }
+}
+@media (forced-colors: active) {
+  .demo.case-portfolio [data-rail]::after { display: none; }
+  .demo.case-portfolio [data-rail] button:is([aria-pressed="true"], [aria-selected="true"], [aria-current]) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    text-decoration: underline;
+  }
+  .demo.case-portfolio :is(button, .studio-open):focus-visible { outline: 2px dashed Highlight; outline-offset: 1px; }
+}

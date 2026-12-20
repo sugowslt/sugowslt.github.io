@@ -1,0 +1,143 @@
+/* Local to the three interactive case studies, never the resume or dialogs. */
+.case-portfolio {
+  --bench-ease: cubic-bezier(.23, 1, .32, 1);
+  --bench-move: cubic-bezier(.77, 0, .175, 1);
+}
+.case-portfolio .case-workbench {
+  --bench-edge: #776daf;
+  --bench-ring: var(--case-accent);
+  --bench-hover: color-mix(in srgb, var(--case-accent) 82%, var(--case-ink));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the next action in place as the label or status changes. */
+.demo.case-portfolio .case-workbench .primary-replay-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 16px;
+}
+.demo.case-portfolio .case-workbench .primary-replay-actions button {
+  width: 100%;
+  min-width: 0;
+  line-height: 1.35;
+  font-size: .875rem;
+  text-wrap: balance;
+}
+.demo.case-portfolio .case-workbench .primary-replay-status {
+  font-size: .875rem;
+  line-height: 1.5;
+  min-block-size: 4.5em;
+  align-content: start;
+  color: var(--case-muted);
+}
+.demo.case-portfolio .case-workbench .primary-replay-status strong {
+  display: block;
+  margin-inline-end: 0;
+  font-weight: 750;
+  color: var(--case-ink);
+}
+@container (min-width: 29rem) {
+  .demo.case-portfolio .case-workbench .primary-replay-actions {
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+  }
+}
+
+/* At small sizes the replay position has its own row, never a split fraction. */
+@container (max-width: 16rem) {
+  .case-portfolio .case-workbench .rp-playback {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .case-portfolio .case-workbench .rp-progress {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
+  }
+  .case-portfolio .case-workbench .rp-playback .rp-next { min-width: 0; }
+}
+
+.demo.case-portfolio .case-workbench :is(.primary-replay-actions button, .rp-playback .rp-next) {
+  background: var(--case-accent);
+  border-color: var(--case-accent);
+  color: var(--case-paper);
+}
+.case-portfolio .case-workbench .rp-dropdown .rp-dropdown-trigger,
+.case-portfolio .case-workbench .rp-playback .rp-previous:enabled {
+  border-color: var(--bench-edge);
+}
+.case-portfolio .case-workbench .rp-dropdown .rp-dropdown-trigger[aria-expanded="true"],
+.case-portfolio .case-workbench .rp-switch:not(.rp-modes) button[aria-pressed="true"] {
+  border-color: var(--case-accent);
+}
+.case-portfolio .case-workbench .rp-progress i[data-reached="true"] { background: var(--case-accent); }
+.demo.case-portfolio .case-workbench :is(button, summary, .rp-map):focus-visible {
+  outline: 2px solid var(--bench-ring);
+  outline-offset: 2px;
+}
+.case-portfolio .case-workbench .rp-switch button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+.case-portfolio .case-workbench .rp-dropdown-trigger:focus-visible + .rp-dropdown-list [data-active="true"] {
+  outline: 2px solid var(--bench-ring);
+  outline-offset: -2px;
+}
+
+/* A touch-generated hover must not look like the next selected item. */
+@media (hover: none) {
+  .case-portfolio .case-workbench .rp-playback .rp-previous:enabled:hover {
+    background: var(--case-paper);
+  }
+  .case-portfolio .case-workbench .rp-dropdown-trigger[aria-expanded="false"]:hover {
+    background: var(--case-paper);
+    color: var(--case-ink);
+    border-color: var(--bench-edge);
+  }
+  .case-portfolio .case-workbench .rp-modes button[aria-pressed="false"]:hover,
+  .case-portfolio .case-workbench .rp-trace button:not([aria-current]):hover,
+  .case-portfolio .case-workbench .rp-trace summary:hover {
+    background: transparent;
+    text-decoration: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .demo.case-portfolio .case-workbench :is(.primary-replay-actions button, .rp-playback .rp-next):hover {
+    background: var(--bench-hover);
+    border-color: var(--bench-hover);
+  }
+  .case-portfolio .case-workbench .rp-switch button[aria-pressed="false"]:hover {
+    color: var(--case-accent);
+    background: var(--case-soft);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-portfolio .case-workbench :is(.primary-replay-actions, .rp-playback) button:enabled:not(:focus-visible) {
+    transition: transform 120ms var(--bench-ease), background-color 140ms ease, border-color 140ms ease;
+  }
+  .case-portfolio .case-workbench :is(.primary-replay-actions, .rp-playback) button:enabled:not(:focus-visible):active {
+    transform: scale(.98);
+    transition-duration: 160ms, 140ms, 140ms;
+  }
+  .case-portfolio .case-workbench :is(.rp-progress i, .rp-switch button) {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  /* Pressing Space/Enter must not move the target or delay the result. */
+  .case-portfolio .case-workbench:has(:focus-visible) :is(button, tbody tr, .rp-progress i) {
+    transition: none;
+  }
+  .demo.case-portfolio .case-workbench .primary-replay-actions button:focus-visible:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .case-portfolio .case-workbench {
+    --bench-ring: Highlight;
+    --bench-edge: ButtonText;
+  }
+  .demo.case-portfolio .case-workbench :is(.primary-replay-actions, .rp-playback) button {
+    border-color: ButtonText;
+  }
+  .demo.case-portfolio .case-workbench .rp-playback button:disabled { border-color: GrayText; }
+}

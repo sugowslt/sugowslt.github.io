@@ -1,0 +1,189 @@
+.roundpost {
+  --rp-surface: #f4f3f7;
+  --rp-muted: var(--case-muted);
+  --rp-caption: .875rem;
+  --rp-hairline: var(--case-rule);
+  --rp-gap: clamp(32px, 4.4vw, 64px);
+  font-variant-numeric: tabular-nums;
+}
+.roundpost :is(.rp-section, .rp-lab) :is(h2, h3) {
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.roundpost :is(.rp-section, .rp-lab) p { text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere; }
+.roundpost :is(.rp-section, .rp-lab) :is(button, summary, a) { min-height: 44px; }
+.roundpost .rp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.roundpost .rp-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  color: var(--case-accent);
+  font-size: var(--rp-caption);
+  font-weight: 700;
+}
+.roundpost .rp-source-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.roundpost .rp-split {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: var(--rp-gap);
+  align-items: start;
+}
+.roundpost .rp-note,
+.roundpost .rp-scale { color: var(--rp-muted); }
+.roundpost .rp-result-cost {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rp-hairline);
+  font-size: var(--rp-caption);
+}
+.roundpost .rp-result-cost strong { white-space: nowrap; }
+.roundpost .rp-section {
+  padding-block: clamp(28px, 3.5vw, 48px);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.roundpost .rp-section:first-child { padding-top: 12px; }
+.roundpost .rp-section + .rp-section { border-top: 1px solid var(--rp-hairline); }
+.roundpost :is(.rp-section, .rp-lab) { scroll-margin-top: 16px; }
+.roundpost .rp-introduction { max-width: 46em; }
+.roundpost .rp-introduction h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+}
+.roundpost .rp-introduction p + p { margin-top: 12px; }
+.roundpost .rp-measured {
+  min-width: 0;
+  container-type: inline-size;
+}
+.roundpost .rp-measured .rp-disclosure { margin-top: 12px; font-size: .875rem; }
+.roundpost .rp-measured summary { min-height: 44px; }
+.roundpost .rp-compare-label,
+.roundpost .rp-bar-row p,
+.roundpost .rp-scale {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 8px;
+  align-items: baseline;
+}
+.roundpost .rp-note { font-size: var(--rp-caption); }
+.roundpost .rp-scale { font-size: .8125rem; }
+.roundpost .rp-condition-tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: 4px 16px;
+  margin-block: 12px 20px;
+}
+.roundpost .rp-condition-tabs .choice button {
+  font-size: var(--rp-caption);
+  line-height: 1.35;
+  min-height: 44px;
+  padding-inline: 2px;
+}
+.roundpost .rp-compare-label { margin-bottom: 12px; font-weight: 700; }
+.roundpost .rp-compare-label strong { color: var(--link); }
+.roundpost .rp-compare-label .rp-slower { color: #943909; }
+.roundpost .rp-bar-row strong { font-size: 1.125rem; }
+.roundpost .rp-bars { display: grid; gap: 12px; }
+.roundpost .rp-bar-row p { font-size: var(--rp-caption); }
+.roundpost .rp-bar-track {
+  height: 10px;
+  margin-top: 4px;
+  background: #e1e1ea;
+}
+.roundpost .rp-bar-track span {
+  display: block;
+  height: 100%;
+  background: #707080;
+  transform-origin: left center;
+}
+.roundpost .rp-bar-track .rp-bar-new { background: var(--violet); }
+.roundpost .rp-scale { margin-top: 4px; }
+.roundpost .rp-measured .rp-note { margin-top: 4px; }
+.roundpost .rp-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.roundpost .rp-topics button {
+  padding-inline: 4px;
+  border-bottom: 2px solid var(--line);
+  color: var(--sub);
+  text-align: center;
+  font-size: var(--rp-caption);
+  font-weight: 650;
+}
+.roundpost .rp-topics button[aria-pressed="true"] {
+  border-bottom-color: var(--violet);
+  color: var(--link);
+}
+@media (hover: hover) and (pointer: fine) {
+  .roundpost .rp-topics button:hover { background: var(--tint); }
+}
+.roundpost #rp-stage-detail { padding-block: 20px 4px; }
+.roundpost #rp-stage-detail h3 {
+  color: var(--link);
+  font: 700 .9375rem / 1.5 "Space Mono", monospace;
+  margin-bottom: 8px;
+}
+.roundpost .rp-proof {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px var(--rp-gap);
+  margin-block: 24px;
+}
+.roundpost .rp-proof dt { font-weight: 700; }
+.roundpost .rp-proof dd { margin-top: 8px; }
+.roundpost .rp-disclosure {
+  border-top: 1px solid var(--rp-hairline);
+}
+.roundpost .rp-introduction p + .rp-disclosure { margin-top: 16px; }
+.roundpost .rp-disclosure summary {
+  padding-block: 12px;
+  font-weight: 700;
+  color: var(--link);
+  font-size: var(--rp-caption);
+}
+.roundpost .rp-disclosure > p { max-width: 46em; padding-bottom: 12px; }
+.roundpost .rp-disclosure + .rp-note { margin-top: 16px; }
+.roundpost .rp-disclosure .verification-replay { margin: 0 0 20px; }
+.roundpost .rp-disclosure .verification-replay button { min-height: 44px; }
+@container (max-width: 28rem) {
+  .roundpost .rp-condition-tabs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 960px) {
+  .roundpost .rp-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .roundpost .rp-split, .roundpost .rp-proof { grid-template-columns: minmax(0, 1fr); }
+  .roundpost .rp-split { gap: 20px; }
+  .roundpost .rp-source-links { gap: 0 12px; }
+  .roundpost .rp-section { font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .roundpost .rp-measured:not(:has(:focus-visible)) .rp-bar-track span { transition: transform 180ms var(--bench-move); }
+}
+@media (forced-colors: active) {
+  .roundpost .rp-bar-track { border: 1px solid CanvasText; }
+  .roundpost .rp-bar-track span { forced-color-adjust: none; background: CanvasText; }
+  .roundpost .rp-bar-track .rp-bar-new { background: Highlight; }
+  .roundpost .rp-topics button[aria-pressed="true"] { border-bottom-color: Highlight; }
+}

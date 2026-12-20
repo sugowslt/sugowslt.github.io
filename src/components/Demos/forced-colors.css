@@ -1,0 +1,82 @@
+@media (forced-colors: active) {
+  .demo .studio-open,
+  .demo .next,
+  .studio .studio-primary,
+  .studio .studio-close {
+    outline: 1px solid ButtonText;
+    outline-offset: -2px;
+  }
+
+  .demo .choice button[aria-pressed="true"],
+  .demo .transactions button[aria-pressed="true"],
+  .demo .steps button[aria-current],
+  .studio button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .demo .drill-results .active-run th,
+  .demo .drill-results .active-run td {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .demo :is(a, button, summary):focus-visible,
+  .studio :is(button, select, input, summary):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .studio .studio-primary:disabled {
+    outline-color: GrayText;
+  }
+
+  .studio .studio-field input[aria-invalid="true"] {
+    outline: 2px dashed CanvasText;
+    outline-offset: -2px;
+  }
+
+  .studio .studio-field input[aria-invalid="true"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .studio[open] {
+    outline: 2px solid CanvasText;
+  }
+
+  /* Score and timing bars are decorative; retain the user's contrast palette. */
+  .demo :is(.score-axis, .track) {
+    outline: 1px solid CanvasText;
+  }
+
+  .demo .score-fill,
+  .demo .track span,
+  .demo .track .baseline,
+  .demo .score-legend .score-key::before {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .demo .score-legend:has(+ .score-measure .score-alert) .score-key::before,
+  .demo .score-fill.score-alert {
+    background: Highlight;
+  }
+
+  .demo .cut-key::before {
+    border-color: CanvasText;
+  }
+
+  .demo .score-cut {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .demo .score-dot,
+  .demo .score-dot.score-alert {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border-color: Canvas;
+  }
+}

@@ -1,0 +1,142 @@
+.demo .om-replay {
+  container-type: inline-size;
+  container-name: oddmark-replay;
+}
+
+.demo .om-replay table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo .om-replay :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.demo .om-replay th:first-child {
+  text-align: left;
+  width: 23%;
+}
+
+.demo .om-replay :is(th, td):nth-child(2) {
+  width: 32%;
+  text-align: center;
+}
+
+.demo .om-replay th:nth-child(3) {
+  width: 19%;
+}
+
+.demo .om-replay thead th {
+  padding-block: 6px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--sub);
+}
+
+.demo .om-replay tbody th {
+  font-weight: 650;
+}
+
+.demo .om-replay .om-count b {
+  display: inline-block;
+  min-width: 1.2em;
+  font-weight: 750;
+}
+
+.demo .om-replay tr[aria-current] {
+  background: var(--tint);
+  color: var(--link);
+  font-weight: 750;
+}
+
+.demo .om-replay tr[aria-current] ~ tr {
+  color: var(--sub);
+}
+
+.demo .om-replay .primary-replay-actions {
+  gap: 8px 16px;
+  margin-block-start: 12px;
+}
+
+.demo .om-replay .primary-replay-actions button {
+  min-width: 11.5em;
+  text-align: center;
+}
+
+.demo .om-replay .primary-replay-status {
+  flex: 1 1 15rem;
+  font-weight: 500;
+  min-block-size: 3em;
+  line-height: 1.5;
+  align-content: center;
+  text-wrap: pretty;
+}
+
+.demo .om-replay .primary-replay-status strong {
+  display: inline-block;
+  margin-inline-end: 4px;
+  color: var(--link);
+}
+
+.demo .om-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@container oddmark-replay (max-width: 438px) {
+  .demo .om-replay table {
+    font-size: 0.8125rem;
+  }
+  .demo .om-replay thead th {
+    font-size: 0.75rem;
+  }
+  .demo .om-replay :is(th, td) {
+    padding: 8px 4px;
+  }
+  .demo .om-replay tbody th {
+    padding-inline-start: 8px;
+  }
+  .demo .om-replay .primary-replay-actions button {
+    width: 100%;
+  }
+}
+
+.demo .om-replay tbody th { position: relative; }
+.demo .om-replay tbody th::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--case-accent);
+  opacity: 0;
+}
+.demo .om-replay tr[aria-current] th::before { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .demo .om-replay:not(:has(:focus-visible)) tbody th::before {
+    transform: scaleY(.95);
+    transform-origin: top;
+    transition: transform 160ms var(--bench-ease), opacity 120ms var(--bench-ease);
+  }
+  .demo .om-replay:not(:has(:focus-visible)) tr[aria-current] th::before {
+    transform: scaleY(1);
+  }
+}
+
+@media (forced-colors: active) {
+  .demo .om-replay tr[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
