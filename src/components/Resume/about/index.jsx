@@ -9,13 +9,13 @@ const Wrapper = styled.section`
   justify-content: center;
   align-items: center;
   gap: 20px;
-  padding: 60px 20px 100px;
+  padding: 48px 20px;
   background: #f3f3f3;
 
   @media (max-width: 767px) {
     flex-direction: column;
     gap: 0;
-    padding: 60px 0 40px;
+    padding: 24px 0;
   }
 `;
 
@@ -24,16 +24,20 @@ const MobileLabel = styled.p`
 
   @media (max-width: 767px) {
     display: block;
-    padding: 0 20px 68px;
+    padding: 0 20px 16px;
     font-family: "Space Mono", monospace;
-    font-size: 13px;
+    font-size: var(--type-section);
     line-height: 1.5;
     text-transform: uppercase;
   }
 `;
 
-const Profile = styled.img`
+const Portrait = styled.picture`
+  display: block;
   flex: 0 0 auto;
+`;
+
+const Profile = styled.img`
   display: block;
   width: 220px;
   height: 290px;
@@ -89,15 +93,27 @@ const Description = styled.div`
   flex-direction: column;
   gap: 8px;
   padding: 8px 20px;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 1.5;
-  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: var(--type-body-line);
+  color: #363641;
+  text-wrap: pretty;
   word-break: keep-all;
   overflow-wrap: anywhere;
 
   @media (max-width: 767px) {
-    font-size: 12px;
+    text-wrap: balance;
+  }
+`;
+
+const Contact = styled.div`
+  @media (max-width: 767px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 8px var(--gutter);
   }
 `;
 
@@ -111,8 +127,8 @@ const Links = styled.div`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     color: #111;
     font-size: 24px;
     text-decoration: none;
@@ -120,18 +136,20 @@ const Links = styled.div`
   }
 
   & > a:hover {
-    color: #497af4;
+    color: var(--link);
   }
 
   @media (max-width: 767px) {
-    justify-content: center;
+    padding: 0;
   }
 `;
 
 const Email = styled.a`
-  display: block;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
   padding: 8px 20px;
-  color: #497af4;
+  color: #244fb6;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
@@ -142,7 +160,8 @@ const Email = styled.a`
   }
 
   @media (max-width: 767px) {
-    font-size: 14px;
+    font-size: 0.875rem;
+    padding-inline: 0;
   }
 `;
 
@@ -150,49 +169,55 @@ export const About = () => {
   return (
     <Wrapper aria-labelledby="resume-name">
       <MobileLabel>Introduce</MobileLabel>
-      <Profile
-        src="/profile.png"
-        alt="신재현 프로필 사진"
-        width={220}
-        height={290}
-      />
+      <Portrait>
+        <source
+          type="image/webp"
+          srcSet="/resume-profile-240.webp 240w, /resume-profile-480.webp 480w, /resume-profile-720.webp 720w"
+          sizes="(max-width: 767px) 108px, 220px"
+        />
+        <Profile
+          src="/profile.png"
+          alt="신재현 프로필 사진"
+          width={220}
+          height={290}
+        />
+      </Portrait>
       <Content>
         <Identity>
           <Name id="resume-name">{name}</Name>
           <Role>Junior Backend Developer</Role>
         </Identity>
         <Description>
+          <p>Kotlin·Java와 Spring Boot로 백엔드를 개발합니다.</p>
           <p>
-            안녕하세요, 저는 주니어 백엔드 개발자입니다. Kotlin·Java와 Spring
-            Boot를 중심으로 확장성과 유연성이 높은 백엔드 시스템을 구현하고자
-            합니다.
-          </p>
-          <p>
-            “지속적인 개선이 지연된 완성보다 낫다.”라는 말처럼, 매일 지속적으로
-            꾸준히 성장하기 위해 노력합니다.
+            웹훅 전송 중 워커가 멈추면 다른 워커가 작업을 이어받도록 구현했습니다.
+            작업을 넘긴 뒤 이전 워커의 실패 기록이 새 워커의 성공 기록을
+            덮어쓰지 못한다는 점을 확인했습니다.
           </p>
         </Description>
-        <Links aria-label="외부 프로필">
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub 프로필"
-            title="GitHub"
-          >
-            <FaGithub aria-hidden="true" />
-          </a>
-          <a
-            href={links.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn 프로필"
-            title="LinkedIn"
-          >
-            <FaLinkedin aria-hidden="true" />
-          </a>
-        </Links>
-        <Email href={links.email}>sugowslt@gmail.com</Email>
+        <Contact>
+          <Links role="group" aria-label="외부 프로필">
+            <a
+              href={links.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub 프로필"
+              title="GitHub"
+            >
+              <FaGithub aria-hidden="true" />
+            </a>
+            <a
+              href={links.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn 프로필"
+              title="LinkedIn"
+            >
+              <FaLinkedin aria-hidden="true" />
+            </a>
+          </Links>
+          <Email href={links.email}>sugowslt@gmail.com</Email>
+        </Contact>
       </Content>
     </Wrapper>
   );

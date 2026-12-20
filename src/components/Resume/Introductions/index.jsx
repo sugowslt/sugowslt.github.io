@@ -11,8 +11,8 @@ const Header = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: ${({ $compact }) => ($compact ? "40px 20px 12px" : "40px 20px 8px")};
+  gap: 12px;
+  padding: ${({ $compact }) => ($compact ? "24px 20px 12px" : "12px 20px 8px")};
   text-align: center;
 
   @media (max-width: 767px) {
@@ -35,14 +35,15 @@ const TitleWrapper = styled.div`
 `;
 
 const Title = styled.h3`
-  font-size: ${({ $compact }) => ($compact ? "28px" : "40px")};
+  font-size: ${({ $compact }) => ($compact ? "1.75rem" : "var(--type-title)")};
   font-weight: ${({ $compact }) => ($compact ? 600 : 700)};
-  line-height: 1.5;
+  line-height: var(--type-title-line);
+  letter-spacing: -0.02em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 
   @media (max-width: 767px) {
-    font-size: ${({ $compact }) => ($compact ? "16px" : "28px")};
+    font-size: ${({ $compact }) => ($compact ? "1rem" : "var(--type-title)")};
   }
 `;
 
@@ -51,20 +52,28 @@ const SubTitle = styled.p`
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  font-size: ${({ $compact }) => ($compact ? "14px" : "12px")};
-  font-weight: 300;
-  line-height: 1.25;
-  color: rgba(0, 0, 0, 0.6);
+  gap: 4px 8px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: ${({ $compact }) => ($compact ? "0.875rem" : "var(--type-meta)")};
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sub);
 
   & > span + span {
-    border-left: 1px solid rgba(0, 0, 0, 0.6);
+    border-left: 1px solid #c6c6d1;
     padding-left: 8px;
   }
 
   @media (max-width: 767px) {
     justify-content: flex-start;
-    font-size: 12px;
+    font-size: var(--type-meta);
+  }
+  @media (max-width: 359px) {
+    & > span + span {
+      border: 0;
+      padding: 0;
+    }
   }
 `;
 
@@ -72,7 +81,7 @@ const ExtraWrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
 
   @media (max-width: 767px) {
     justify-content: flex-start;
@@ -83,32 +92,62 @@ const HomepageLinkText = styled.a`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 12px;
-  border-radius: 20px;
-  background: rgba(73, 122, 244, 0.15);
-  color: #497af4;
+  min-height: var(--control-height);
+  padding: 8px 16px;
+  border-radius: var(--control-radius);
+  background: var(--tint);
+  color: var(--action);
   font-weight: 700;
-  font-size: 12px;
-  line-height: 1.25;
+  font-size: .875rem;
+  line-height: 1.5;
   text-decoration: none;
 
-  &:hover {
-    background: rgba(73, 122, 244, 0.24);
-    text-decoration: underline;
+  &[href^="/"] {
+    background: var(--action);
+    color: white;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { background: #dfddff; }
+    &[href^="/"]:hover { background: var(--action-hover); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 160ms var(--bench-ease), background-color 140ms ease;
+    &:active:not(:focus-visible) { transform: scale(.97); }
   }
 `;
 
 const Description = styled.p`
   width: ${({ $width }) => $width}px;
   max-width: 100%;
-  line-height: 1.4;
-  font-size: 16px;
-  font-weight: 500;
+  line-height: var(--type-body-line);
+  text-wrap: pretty;
+  font-size: var(--type-lead);
+  font-weight: 550;
   word-break: keep-all;
   overflow-wrap: anywhere;
+`;
 
-  @media (max-width: 767px) {
-    font-size: 12px;
+const Result = styled.div`
+  width: min(100%, 627px);
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+  line-height: 1.5;
+  letter-spacing: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-wrap: balance;
+  }
+  p {
+    margin-top: 4px;
+    color: var(--sub);
+    font-size: var(--type-meta);
+    text-wrap: pretty;
   }
 `;
 
@@ -127,9 +166,11 @@ export const Introductions = ({
   homepage,
   homepages,
   description,
+  result,
+  measurement,
   infos,
   compact = false,
-  mobileTop = 40,
+  mobileTop = 16,
   descriptionWidth = 660,
   detailsWidth = 627,
 }) => {
@@ -143,27 +184,48 @@ export const Introductions = ({
           {subTitle && (
             <SubTitle $compact={compact}>
               {subTitle.split("|").map((part) => (
-                <span key={part.trim()}>{part.trim()}</span>
+                <span key={part.trim()}>
+                  {part
+                    .trim()
+                    .split("·")
+                    .map((segment, index) => (
+                      <React.Fragment key={index}>
+                        {index > 0 && (
+                          <>
+                            ·<wbr />
+                          </>
+                        )}
+                        {segment}
+                      </React.Fragment>
+                    ))}
+                </span>
               ))}
             </SubTitle>
           )}
         </TitleWrapper>
+        {description && (
+          <Description $width={descriptionWidth}>{description}</Description>
+        )}
+        {result && (
+          <Result>
+            <strong>{result}</strong>
+            <p>{measurement}</p>
+          </Result>
+        )}
         {homepageLinks.length > 0 && (
           <ExtraWrapper>
             {homepageLinks.map((item) => (
               <HomepageLinkText
                 key={item.link}
                 href={item.link}
-                target="_blank"
-                rel="noreferrer"
+                aria-label={title + " " + item.text}
+                target={item.link.startsWith("/") ? undefined : "_blank"}
+                rel={item.link.startsWith("/") ? undefined : "noreferrer"}
               >
                 {item.text}
               </HomepageLinkText>
             ))}
           </ExtraWrapper>
-        )}
-        {description && (
-          <Description $width={descriptionWidth}>{description}</Description>
         )}
       </Header>
       {infos && <Infos text={infos} width={detailsWidth} />}

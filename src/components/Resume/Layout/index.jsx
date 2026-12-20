@@ -34,6 +34,46 @@ const ResumeStyles = createGlobalStyle`
     box-sizing: border-box;
   }
 
+  :root {
+    --action: #4332b0;
+    --action-hover: #372994;
+    --control-height: 44px;
+    --control-radius: 8px;
+    --bench-ease: cubic-bezier(.23, 1, .32, 1);
+    --ink: #15151b;
+    --sub: #545462;
+    --line: #dcdce4;
+    --violet: #5249f4;
+    --tint: #eeeeff;
+    --link: #392fbb;
+    --gutter: 20px;
+    --type-title: 2.5rem;
+    --type-section: 1rem;
+    --type-lead: 1rem;
+    --type-body: 0.9375rem;
+    --type-meta: 0.8125rem;
+    --type-result: 1.625rem;
+    --type-title-line: 1.5;
+    --type-body-line: 1.5;
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --type-title: 1.75rem;
+      --type-section: 0.8125rem;
+      --type-lead: 0.875rem;
+      --type-body: 0.875rem;
+      --type-meta: 0.75rem;
+      --type-result: 1.375rem;
+    }
+  }
+
+  .keep-unit {
+    display:inline-block;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+
   html {
     color-scheme: light;
   }
@@ -46,9 +86,9 @@ const ResumeStyles = createGlobalStyle`
     -webkit-font-smoothing: antialiased;
   }
 
-  a:focus-visible {
-    outline: 2px solid #5249f4;
-    outline-offset: 4px;
+  :is(a, button, summary, input):focus-visible {
+    outline: 2px solid var(--violet);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -58,15 +98,15 @@ const ResumeStyles = createGlobalStyle`
 
 const Main = styled.main`
   width: 100%;
-  padding-bottom: 100px;
+  padding-bottom: ${({ $compact }) => ($compact ? 0 : 100)}px;
   letter-spacing: -0.02em;
 
   @media (max-width: 767px) {
-    padding-bottom: 60px;
+    padding-bottom: ${({ $compact }) => ($compact ? 0 : 60)}px;
   }
 `;
 
-const ResumeLayout = ({ children }) => (
+const ResumeLayout = ({ children, compact = false }) => (
   <>
     <Helmet htmlAttributes={{ lang: "ko" }}>
       <link
@@ -78,7 +118,7 @@ const ResumeLayout = ({ children }) => (
       />
     </Helmet>
     <ResumeStyles />
-    <Main>{children}</Main>
+    <Main $compact={compact}>{children}</Main>
   </>
 );
 

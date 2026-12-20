@@ -5,7 +5,7 @@ import styled from "styled-components";
 const Wrapper = styled.dl`
   width: 100%;
   max-width: ${({ $width }) => $width}px;
-  margin: 10px auto 0;
+  margin: 8px auto 0;
   padding: 12px 0;
 
   @media (max-width: 767px) {
@@ -15,25 +15,36 @@ const Wrapper = styled.dl`
 
 const Row = styled.div`
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: start;
-  column-gap: 36px;
-  padding: 6px 20px;
-  font-size: 12px;
-  line-height: 1.4;
+  column-gap: 16px;
+  padding: 8px 20px;
+  font-size: 0.875rem;
+  line-height: var(--type-body-line);
   word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
+  letter-spacing: 0;
+
+  @media (max-width: 767px) {
+    column-gap: 8px;
+  }
 `;
 
 const Label = styled.dt`
-  font-weight: 300;
-  color: rgba(0, 0, 0, 0.6);
+  font-weight: 600;
+  color: var(--sub);
 `;
 
 const Text = styled.dd`
   min-width: 0;
   font-weight: 400;
-  color: rgba(0, 0, 0, 0.8);
+  color: #373742;
+  hyphens: none;
+  strong {
+    font-weight: 720;
+    color: var(--ink);
+  }
 `;
 
 /**
@@ -59,7 +70,17 @@ export const Infos = ({ text, width = 627 }) => {
       {rows.map(({ label, content }) => (
         <Row key={`${label}-${content}`}>
           <Label>{label}</Label>
-          <Text>{content}</Text>
+          <Text>
+            {content
+              .split(/\*\*(.+?)\*\*/)
+              .map((part, index) =>
+                index % 2 ? (
+                  <strong key={index}>{part.replace(/ /g, "\u00a0")}</strong>
+                ) : (
+                  part
+                )
+              )}
+          </Text>
         </Row>
       ))}
     </Wrapper>
