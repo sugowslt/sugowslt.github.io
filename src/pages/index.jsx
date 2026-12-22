@@ -66,7 +66,7 @@ const Resume = () => {
             },
           ]}
           description={`
-            JSON을 만들 때 일부 숫자의 정밀도와 표기가 달라지는 문제를 재현해 수정안을 제출했습니다.
+            JSON 객체·배열 빌더에서 BigDecimal의 정밀도와 숫자 표현을 보존하는 JVM 전용 오버로드 구현
           `}
           infos={`
             • 수정: JVM의 JSON 객체·배열 빌더에 BigDecimal 오버로드를 추가해 Double 변환 없이 숫자 표현 보존
