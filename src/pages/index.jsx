@@ -106,7 +106,7 @@ const Resume = () => {
           subTitle="개인 프로젝트 · 2026 | Kotlin·Spring&nbsp;Boot·Kafka"
           homepages={projectLinks(backend)}
           result="최종 취소 알림 2회 수신 · 1회 반영"
-          measurement="로컬 Kafka·H2 · 1만 원 합성 결제를 3,000원과 7,000원으로 나눠 취소"
+          measurement="결제 H2 · Kafka · 정산 MySQL | 1만 원 합성 결제를 3,000원과 7,000원으로 나눠 취소"
           description={`
             결제 승인·취소, 비동기 정산, 장애 관측을 다룬 백엔드 프로젝트입니다. 결제와 정산을 Kafka로 연결해 실패 건만 다시 처리할 수 있게 했습니다. 장애 감지는 별도 환경에서 검증했습니다.
           `}
