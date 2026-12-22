@@ -2,7 +2,7 @@ const github = "https://github.com/sugowslt/";
 
 export const fraud = {
   name: "Oddmark",
-  category: "이상 거래 탐지",
+  category: "거래 이력 기반 모델 응답 검증",
   route: "/demos/oddmark/",
   repository: github + "Oddmark",
   anchor: "oddmark",
@@ -10,7 +10,7 @@ export const fraud = {
 
 export const relay = {
   name: "Roundpost",
-  category: "웹훅 전송·복구",
+  category: "느린 수신처로 인한 웹훅 지연 개선",
   route: "/demos/roundpost/",
   repository: github + "Roundpost",
   anchor: "roundpost",
@@ -18,7 +18,7 @@ export const relay = {
 
 export const backend = {
   name: "SettleSpan",
-  category: "결제·정산·장애 감지",
+  category: "중복 정산 방지와 거래 누락 추적",
   route: "/demos/settlespan/",
   repository: github + "SettleSpan",
   payment: github + "kotlin-payment-core-api",
