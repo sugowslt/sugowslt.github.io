@@ -18,7 +18,7 @@ function CountComparison({ reported }) {
         {recentTransfers}건 <b>{match ? "=" : "≠"}</b> {reported}건
       </span>
       <span className="om-screen-reader">
-        저장 이력 {recentTransfers}건, 모델 응답 {reported}건, {match ? "일치" : "불일치"}
+        저장 이력 {recentTransfers}건, 계산용 특징값에 해당하는 건수 {reported}건, {match ? "일치" : "불일치"}
       </span>
     </>
   );
@@ -33,13 +33,13 @@ function ModelResponseReplay() {
         <h2 id="om-title">이체 판정 저장과 재요청</h2>
       </div>
       <p className="primary-replay-lead">
-        3만 원 합성 이체를 HGB 모델로 평가했습니다. 추론 후 거래 이력은 그대로 두고 응답의 90일 이체 건수만 4건에서 5건으로 바꿨습니다.
+        공개 HGB 모델로 3만 원 합성 이체를 평가했습니다. 최근 90일 이체 이력과 화면 표시값은 4건으로 두고, 추론이 끝난 뒤 응답의 계산용 특징값만 5건에 해당하는 값으로 바꿨습니다.
       </p>
       <table id="om-attempts" aria-label="최근 90일 이체 건수 비교와 같은 키로 요청한 판정의 누적 저장 건수">
         <thead>
           <tr>
             <th scope="col">요청</th>
-            <th scope="col">이력 / 응답</th>
+            <th scope="col">이력 / 특징값</th>
             <th scope="col">HTTP</th>
             <th scope="col">누적 저장</th>
           </tr>
@@ -215,7 +215,7 @@ export default function Oddmark() {
       notes={[
         [
           "응답 변경 조건",
-          "91일 전 거래까지 센 경우를 재현했습니다. 실제 추론 뒤 응답의 sender_90d_count_log를 log1p(4)에서 log1p(5)로 바꾸고 저장 이력과 화면에 표시할 건수는 그대로 뒀습니다.",
+          <>모델 응답의 <code>sender_90d_count_log</code>를 <code>log1p(4)</code>에서 <code>log1p(5)</code>로 바꿨습니다. 표에는 로그 변환 전 건수를 표시했습니다. 거래를 추가하거나 모델을 다시 학습하지 않았습니다.</>,
         ],
         [
           "별도 회귀 테스트",
@@ -234,6 +234,7 @@ export default function Oddmark() {
         />
       }
       evidence={[
+        ["공개 HGB 연동과 재요청 검사", fraud.repository + "/blob/a9ee5fa93fda2cc8342f58a9479a42731dc3b509/scripts/check_hgb_api.py"],
         [
           "모델 평가 기록",
           fraud.repository + "/blob/main/docs/model-validation.md",
