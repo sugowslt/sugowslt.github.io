@@ -90,6 +90,7 @@ export default function CaseNarrative({ project, children }) {
             {story.replay && <Record label="취소 재전송" result>{story.replay}</Record>}
             <Record label={story.replay ? "누락 재현" : "검증 방법"}>{story.verification}</Record>
             <Record label={story.replay ? "누락 추적 결과" : "확인한 결과"} result>{story.evidence}</Record>
+            {story.followUp && <Record label={story.followUp.label}>{story.followUp.text}</Record>}
             <Record label="검증 범위">{story.limit}</Record>
             <Record label="배운 점">{story.lesson}</Record>
             <Record label="다음 검증">{story.next}</Record>
