@@ -142,8 +142,8 @@ const Resume = () => {
       </ProjectList>
 
       <SectionWrapper aria-labelledby="experience-title">
-        <Title id="experience-title" aria-label="학력 및 수상내역">
-          Experience
+        <Title id="experience-title">
+          학력 및 수상내역
         </Title>
         <Introductions
           title="원광대학교 컴퓨터·소프트웨어 공학과"

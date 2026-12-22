@@ -99,7 +99,7 @@ export default function CaseNarrative({ project, children }) {
       </section>
 
       <details className="case-audit" id="case-ai">
-        <summary>AI 검증사례 · {ai.title}</summary>
+        <summary>{ai.title}</summary>
         <div className="case-chapter-content">
           <dl className="case-record">
             <Record label="문제 설정">{ai.problem}</Record>

@@ -133,7 +133,8 @@ function Evidence() {
       <div className="rp-source-links" aria-label="코드와 실험 근거">
         <a href={relay.repository + "/blob/3ac2c59bded011c30cee635d7f1736e3b507114a/docs/claim-policy-comparison.md"}>선점 방식별 측정값과 실행계획<FiArrowUpRight aria-hidden="true" /></a>
         <a href={contract}>전송·복구 설계<FiArrowUpRight aria-hidden="true" /></a>
-        <a href={relay.repository + "/actions/workflows/ci.yml"}>CI 실행 기록<FiArrowUpRight aria-hidden="true" /></a>
+        <a href={relay.repository + "/blob/3ac2c59bded011c30cee635d7f1736e3b507114a/demo/recipient-isolation-results.test.mjs"}>대기시간 집계 테스트<FiArrowUpRight aria-hidden="true" /></a>
+        <a href={relay.repository + "/actions/runs/50852296373"}>집계·전송 테스트 CI<FiArrowUpRight aria-hidden="true" /></a>
       </div>
     </section>
   );

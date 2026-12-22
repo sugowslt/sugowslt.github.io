@@ -327,7 +327,9 @@ export default function SettleSpan() {
       }
       evidence={[
         ["Kafka 재전송과 원장 대조", backend.repository + "/blob/908859bad2ecf7d2e5de3bc92fae4a8d6db6fc29/scripts/check-cancellation.mjs"],
+        ["재전송·대사 CI", backend.repository + "/actions/runs/50852812250"],
         ["동시 소비 테스트", backend.settlement + "/blob/0b1e259825aba952bd953a19f3175ca169c532ad/app/src/test/kotlin/com/sugowslt/ordersettlementasync/approval/ApprovalSettlementLedgerTest.kt#L171"],
+        ["정산 서비스 CI", backend.settlement + "/actions/runs/50852403137"],
         ["ID 교체 테스트", backend.repository + "/blob/908859bad2ecf7d2e5de3bc92fae4a8d6db6fc29/scripts/settlement-monitor.test.mjs#L455"],
         ["Async Settlement", backend.settlement],
         [

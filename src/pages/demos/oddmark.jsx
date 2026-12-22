@@ -235,6 +235,7 @@ export default function Oddmark() {
       }
       evidence={[
         ["공개 HGB 연동과 재요청 검사", fraud.repository + "/blob/a9ee5fa93fda2cc8342f58a9479a42731dc3b509/scripts/check_hgb_api.py"],
+        ["모델 연동·서버 테스트 CI", fraud.repository + "/actions/runs/50852589967"],
         [
           "모델 평가 기록",
           fraud.repository + "/blob/main/docs/model-validation.md",
