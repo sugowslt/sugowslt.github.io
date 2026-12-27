@@ -5,6 +5,10 @@ import { background, projects, contribution } from "components/Portfolio/content
 import { links, siteUrl } from "../../resume-config";
 import "components/Portfolio/portfolio.css";
 
+export function Head() {
+  return <link rel="preload" href="/fonts/AstaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />;
+}
+
 function Arrow({ direction }) {
   if (!direction) return <span className="out" aria-hidden="true">↗</span>;
   return (
@@ -22,9 +26,16 @@ function External({ href, children, label }) {
   );
 }
 
+function closeOtherEntries({ currentTarget }) {
+  if (!currentTarget.open || "name" in currentTarget) return;
+  currentTarget.closest(".portfolio").querySelectorAll("details[open]").forEach(entry => {
+    if (entry !== currentTarget) entry.open = false;
+  });
+}
+
 function Disclosure({ id, title, children }) {
   return (
-    <details id={id}>
+    <details id={id} name="portfolio" onToggle={closeOtherEntries}>
       <summary>
         <span className="summary-title">{title}</span>
         <span className="toggle" aria-hidden="true" />
@@ -135,6 +146,17 @@ function SelectedWorks() {
   );
 }
 
+function scrollToTop(event) {
+  if (!event.detail || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  event.preventDefault();
+  if (window.location.hash !== "#top") {
+    window.history.pushState(window.history.state, "", "#top");
+  }
+  document.getElementById("top").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function Footer() {
   return (
     <footer className="columns">
@@ -159,7 +181,7 @@ function Footer() {
           Resume <Arrow />
         </span>
       </div>
-      <a className="to-top" href="#top"><Arrow direction="up" /> Scroll Top</a>
+      <a className="to-top" href="#top" onClick={scrollToTop}><Arrow direction="up" /> Scroll Top</a>
     </footer>
   );
 }
@@ -179,7 +201,7 @@ export default function Portfolio() {
   }, []);
 
   return (
-    <div className="portfolio" id="top">
+    <div className="portfolio" id="top" tabIndex={-1}>
       <SEO
         title="신재현 | 백엔드 개발자 이력서"
         description="Kotlin·Java와 Spring Boot로 결제·정산, 웹훅 전달, 이상거래 탐지 서비스를 구현한 백엔드 개발자 신재현의 이력서입니다."

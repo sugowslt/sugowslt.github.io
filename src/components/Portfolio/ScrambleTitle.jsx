@@ -21,7 +21,15 @@ const titles = {
   },
 };
 
-const symbols = "K7%X&Z3@*8V?4#W$9M=6+RH2";
+// Choose characters that fit the artwork without stretching their strokes.
+function symbolsFor(width) {
+  if (width < 30) return "!|";
+  if (width < 85) return "!|/";
+  if (width < 110) return "?*7=+";
+  if (width < 122) return "K7X*Z3?4$9=6+R2";
+  if (width < 150) return "K7X&Z3*8V?4#$9=6+RH2";
+  return "M@W%#";
+}
 const lead = 3;
 
 export default function ScrambleTitle({ name, onScroll = false }) {
@@ -34,12 +42,11 @@ export default function ScrambleTitle({ name, onScroll = false }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let started = false;
     let timer;
-    let observer;
 
     function play() {
-      if (timer || motion.matches) return;
+      if (started || motion.matches) return;
       started = true;
-      observer?.disconnect();
+      if (onScroll) stopWatchingPosition();
       let tick = 0;
       setFrame(tick);
       timer = window.setInterval(() => {
@@ -54,42 +61,53 @@ export default function ScrambleTitle({ name, onScroll = false }) {
       }, 55);
     }
 
-    function observe() {
-      observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.intersectionRatio >= .25)) play();
-      }, { threshold: .25 });
-      observer.observe(target);
+    function checkPosition() {
+      const height = window.innerHeight;
+      const atBottom = window.scrollY + height >= document.documentElement.scrollHeight - 1;
+      if (target.getBoundingClientRect().top <= height * .25 || atBottom) play();
     }
 
-    function replay(event) {
-      if (started && event.pointerType === "mouse") play();
+    function stopWatchingPosition() {
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
     }
 
     function stop() {
-      window.removeEventListener("scroll", observe);
-      target.removeEventListener("pointerenter", replay);
-      observer?.disconnect();
+      if (onScroll) stopWatchingPosition();
       clearInterval(timer);
       timer = null;
     }
 
     function syncMotion() {
       stop();
-      if (motion.matches || (onScroll && !("IntersectionObserver" in window))) {
+      if (motion.matches) {
         setFrame(null);
         return;
       }
-      target.addEventListener("pointerenter", replay);
       if (!onScroll) play();
       else if (!started) {
         setFrame(-1);
-        if (window.scrollY || window.location.hash === "#works") observe();
-        else window.addEventListener("scroll", observe, { once: true, passive: true });
+        window.addEventListener("scroll", checkPosition, { passive: true });
+        window.addEventListener("resize", checkPosition);
+        checkPosition();
       }
     }
-    syncMotion();
+    let disposed = false;
+    async function start() {
+      if (!motion.matches && document.fonts) {
+        try {
+          await document.fonts.load('500 180px "Asta Sans"', symbolsFor(180));
+        } catch {
+          if (!disposed) setFrame(null);
+          return;
+        }
+      }
+      if (!disposed) syncMotion();
+    }
+    start();
     motion.addEventListener("change", syncMotion);
     return () => {
+      disposed = true;
       motion.removeEventListener("change", syncMotion);
       stop();
     };
@@ -107,12 +125,11 @@ export default function ScrambleTitle({ name, onScroll = false }) {
         <svg className="scramble" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
           {glyphs.map(([left, right], index) => {
             if (index < fixed) return null;
-            const chars = right - left < 30 ? "!/|" : symbols;
+            const chars = symbolsFor(right - left);
             return (
               <text key={index} x={(left + right) / 2} y={baseline}
-                textAnchor="middle" textLength={(right - left) * .89}
-                lengthAdjust="spacingAndGlyphs" fontSize={baseline * 1.23}>
-                {chars[(index * 7 + frame * (index % 2 ? 5 : 11)) % chars.length]}
+                textAnchor="middle" fontSize={baseline * 1.18}>
+                {chars[(index * 7 + frame * 11) % chars.length]}
               </text>
             );
           })}
