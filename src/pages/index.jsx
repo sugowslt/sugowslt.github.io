@@ -177,9 +177,7 @@ function Footer() {
           <External href={links.github}>Github</External>
           <External href={links.linkedin}>Linkedin</External>
         </div>
-        <span className="resume-pending" role="link" aria-disabled="true">
-          Resume <Arrow />
-        </span>
+        <External href="/resume.pdf">Resume</External>
       </div>
       <a className="to-top" href="#top" onClick={scrollToTop}><Arrow direction="up" /> Scroll Top</a>
     </footer>
