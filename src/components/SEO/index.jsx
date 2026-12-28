@@ -1,6 +1,5 @@
 import React from "react";
 import { Helmet } from "react-helmet";
-import { siteUrl } from "../../../blog-config";
 
 const SEO = ({
   title,
@@ -9,7 +8,7 @@ const SEO = ({
   socialTitle = title,
   socialDescription = description,
 }) => {
-  const imageUrl = new URL("/resume-og-light-v2.png", siteUrl).href;
+  const imageUrl = "https://shinjaehyun.dev/resume-og-light-v3.png";
 
   return (
     <Helmet>
