@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import SEO from "components/SEO";
-import ScrambleTitle from "components/Portfolio/ScrambleTitle";
+import ScrambleTitle, { worksDuration } from "components/Portfolio/ScrambleTitle";
 import { background, projects, contribution } from "components/Portfolio/content";
 import { links, siteUrl } from "../../resume-config";
 import "components/Portfolio/portfolio.css";
@@ -9,19 +9,10 @@ export function Head() {
   return <link rel="preload" href="/fonts/AstaSans-Variable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />;
 }
 
-function Arrow({ direction }) {
-  if (!direction) return <span className="out" aria-hidden="true">↗</span>;
-  return (
-    <svg className={"arrow " + direction} aria-hidden="true" viewBox="0 0 26 20">
-      <path d="M0 8.663h21.077l-7.043-6.903L15.812 0 26 10.017 15.812 20l-1.778-1.794 7.043-6.869H0Z" fill="currentColor" />
-    </svg>
-  );
-}
-
 function External({ href, children, label }) {
   return (
     <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
-      {children} <Arrow />
+      {children} <span className="out" aria-hidden="true">↗</span>
     </a>
   );
 }
@@ -53,8 +44,8 @@ function Profile() {
       </h1>
       <div className="profile columns">
         <div className="person">
-          <Arrow direction="right" />
-          <h2>Shin Jaehyun<br />신 재현</h2>
+          <img className="right" src="/profile-arrow.svg" alt="" width="26" height="20" />
+          <h2><span>Shin Jaehyun</span> <span>신 재현</span></h2>
           <div className="inline-links">
             <External href={links.linkedin}>Linkedin</External>
             <External href={links.github}>Github</External>
@@ -132,7 +123,7 @@ function SelectedWorks() {
       <h2 id="work-title">
         <ScrambleTitle name="works" onScroll />
       </h2>
-      <div className="work-list">
+      <div className="work-list" style={{ "--works-duration": worksDuration + "ms" }}>
         <h3>Projects</h3>
         <div className="disclosures">
           {projects.map(item => <Work key={item.id} item={item} />)}
@@ -179,7 +170,9 @@ function Footer() {
         </div>
         <External href="/resume.pdf">Resume</External>
       </div>
-      <a className="to-top" href="#top" onClick={scrollToTop}><Arrow direction="up" /> Scroll Top</a>
+      <a className="to-top" href="#top" onClick={scrollToTop}>
+        <img src="/scroll-top.svg" alt="" width="24" height="24" /> Scroll Top
+      </a>
     </footer>
   );
 }

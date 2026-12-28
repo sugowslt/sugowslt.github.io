@@ -31,6 +31,8 @@ function symbolsFor(width) {
   return "M@W%#";
 }
 const lead = 3;
+const tickMs = 55;
+export const worksDuration = (titles.works.glyphs.length + lead) * tickMs;
 
 export default function ScrambleTitle({ name, onScroll = false }) {
   const { src, alt, width, height, baseline, glyphs } = titles[name];
@@ -58,7 +60,7 @@ export default function ScrambleTitle({ name, onScroll = false }) {
         } else {
           setFrame(tick);
         }
-      }, 55);
+      }, tickMs);
     }
 
     function checkPosition() {

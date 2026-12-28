@@ -54,14 +54,7 @@ body {
   text-decoration: none;
 }
 
-.portfolio .arrow {
-  width: 1em;
-  height: 1em;
-  flex: none;
-}
-
 .portfolio .out { display: inline-block; }
-.portfolio .up { transform: rotate(-90deg); }
 
 .portfolio :focus-visible {
   outline: 2px solid #111;
@@ -155,7 +148,7 @@ body {
   line-height: calc(61 * var(--unit));
 }
 
-.portfolio .person h2 { margin-top: calc(23 * var(--unit)); }
+.portfolio .person h2 { display: grid; margin-top: calc(23 * var(--unit)); }
 .portfolio .person .inline-links { margin: calc(19 * var(--unit)) 0 0 calc(4 * var(--unit)); column-gap: calc(17 * var(--unit)); }
 
 .portfolio .specialties {
@@ -210,13 +203,16 @@ body {
 .portfolio .toggle::after {
   content: "";
   grid-area: 1 / 1;
-  height: 1px;
   width: 100%;
-  background: currentColor;
 }
 
-.portfolio .toggle::after { transform: rotate(90deg); }
-.portfolio [open] .toggle::after { transform: rotate(0deg); }
+.portfolio .toggle::after {
+  height: 100%;
+  background: currentColor;
+  mask: url("/expand.svg") center / contain no-repeat;
+}
+.portfolio [open] .toggle::before { height: 1px; background: currentColor; }
+.portfolio [open] .toggle::after { transform: rotate(-90deg) scaleX(0); }
 .portfolio .entry { padding: calc(14 * var(--unit)) calc(4 * var(--unit)) calc(42 * var(--unit)); }
 .portfolio dl { display: grid; row-gap: calc(16 * var(--unit)); }
 .portfolio #education dl { row-gap: calc(35 * var(--unit)); }
@@ -281,7 +277,8 @@ body {
 .portfolio footer strong { display: block; font-weight: 700; margin-bottom: calc(8 * var(--unit)); }
 .portfolio .directory .inline-links { margin-bottom: calc(8 * var(--unit)); }
 .portfolio .copyright { font-weight: 800; }
-.portfolio .to-top { justify-self: end; margin-top: calc(2 * var(--unit)); }
+.portfolio .to-top { justify-self: end; gap: 0; }
+.portfolio .to-top img { width: calc(24 * var(--unit)); flex: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .portfolio a:hover {
@@ -298,11 +295,26 @@ body {
   from { opacity: 0; transform: translateY(8px); }
 }
 
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .portfolio #work-title:has(.pending-title) + .work-list:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .portfolio #work-title:has(.scramble) + .work-list > * {
+    animation: profile-arrival calc(var(--works-duration) - var(--arrival-delay, 0ms)) ease var(--arrival-delay, 0ms) backwards;
+  }
+  .portfolio .work-list > :nth-child(n + 3) { --arrival-delay: 80ms; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio .profile > * { animation: profile-arrival .35s var(--ease) backwards; }
-  .portfolio .specialties { animation-delay: 50ms; }
-  .portfolio .about { animation-delay: 100ms; }
-  .portfolio .background { animation-delay: 150ms; }
+  /* Match the role title's 19 ticks at 55ms each. */
+  .portfolio .profile > * {
+    --arrival-delay: 0ms;
+    animation: profile-arrival calc(1045ms - var(--arrival-delay)) ease var(--arrival-delay) backwards;
+  }
+  .portfolio .specialties { --arrival-delay: 80ms; }
+  .portfolio .about { --arrival-delay: 140ms; }
+  .portfolio .background { --arrival-delay: 180ms; }
   .portfolio summary { transition: color .15s ease; }
   .portfolio :is(.summary-title, .toggle) { transition: transform .2s var(--ease); }
   .portfolio .out { transition: transform .2s var(--ease); }
@@ -345,11 +357,23 @@ body {
     padding-inline: calc(48 * var(--unit));
   }
   .portfolio .specialties, .portfolio .about { line-height: calc(19 * var(--unit)); }
-  .portfolio .specialties li + li { margin-top: calc(4 * var(--unit)); }
-  .portfolio :is(.specialties, .about) h2 { margin-bottom: calc(16 * var(--unit)); }
-  .portfolio .about p + p { margin-top: calc(14.8 * var(--unit)); }
-  .portfolio .person h2 { margin-top: calc(22 * var(--unit)); }
-  .portfolio .work-list h3 { position: relative; top: var(--unit); }
+  .portfolio .specialties { gap: calc(52 * var(--unit)); }
+  .portfolio .specialties :is(ul, p), .portfolio .about p {
+    font-size: calc(14 * var(--unit));
+    line-height: calc(22 * var(--unit));
+  }
+  .portfolio .specialties :is(ul, p) { letter-spacing: -.02em; }
+  /* Match the 57px Figma text boxes and Asta Sans baseline. */
+  .portfolio :is(.person h2 span, .work-list h3) {
+    padding-top: calc(2 * var(--unit));
+    line-height: calc(55 * var(--unit));
+  }
+  .portfolio .person h2 { margin-top: calc(24 * var(--unit)); row-gap: calc(4 * var(--unit)); }
+  .portfolio .person .inline-links { margin-top: calc(24 * var(--unit)); line-height: calc(19 * var(--unit)); }
+  .portfolio .work-list { margin-top: calc(174 * var(--unit)); }
+  .portfolio .work-list h3 { margin-bottom: calc(40 * var(--unit)); }
+  .portfolio .disclosures + h3 { margin-top: calc(100 * var(--unit)); }
+  .portfolio .to-top { width: calc(94 * var(--unit)); white-space: nowrap; }
 }
 
 @media (max-width: 959px) {
