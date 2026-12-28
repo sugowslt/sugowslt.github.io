@@ -13,6 +13,7 @@ const SEO = ({
   return (
     <Helmet>
       <title>{title}</title>
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
       <link rel="canonical" href={url} />
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="ko_KR" />
