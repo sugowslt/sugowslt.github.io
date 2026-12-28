@@ -74,7 +74,7 @@ export const contribution = {
   title: "Kotlinx. serialization",
   heading: "Kotlin 공식 직렬화 라이브러리 오픈소스 기여",
   description:
-    "JSON 직렬화 과정에서 BigDecimal이 Double로 변환되면서 숫자의 정밀도가 손실되는 문제를 재현하고 수정안을 제출했습니다.  JSON 객체와 배열 빌더에 BigDecimal 전용 오버로드를 추가했습니다. 메인테이너의 의견을 반영해 공통 직렬화 로직인 JsonLiteralSerializer도 수정했습니다.  공통 테스트와 JVM 전용 테스트를 분리하고 JVM, JavaScript, Wasm, mingwX64 환경에서 기존 기능과의 호환성을 검증했습니다.",
+    "JSON으로 숫자를 변환하는 과정에서 BigDecimal이 Double로 변환돼 원래 숫자의 정밀도가 손실되는 문제를 재현하고 PR을 제출했습니다. JSON 객체와 배열에 BigDecimal 값을 정밀도 손실 없이 추가할 수 있도록 전용 오버로드를 구현하고, 내부 직렬화 로직을 개선했습니다.",
   issue: "https://github.com/Kotlin/kotlinx.serialization/issues/3257",
   pullRequest: "https://github.com/Kotlin/kotlinx.serialization/pull/3265",
 };
