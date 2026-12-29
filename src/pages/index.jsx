@@ -195,8 +195,8 @@ export default function Portfolio() {
       <SEO
         title="신재현 | 백엔드 개발자 이력서"
         description="Kotlin·Java와 Spring Boot로 결제·정산, 웹훅 전달, 이상거래 탐지 서비스를 구현한 백엔드 개발자 신재현의 이력서입니다."
-        socialTitle="신재현 | 백엔드 개발자"
-        socialDescription="Kotlin·Java·Spring Boot 프로젝트와 오픈소스 기여"
+        socialTitle="Shin Jaehyun"
+        socialDescription="Backend Developer based in South Korea."
         url={siteUrl}
       />
       <a className="skip" href="#works">프로젝트 바로가기</a>
