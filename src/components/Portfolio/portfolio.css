@@ -106,12 +106,12 @@ body {
   }
 }
 
-/* Keep the artwork in flow before hydration. No script or reduced motion: show it as-is. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+/* Keep the artwork in flow before hydration. Without scripts, show it as-is. */
+@media (scripting: enabled) {
   .portfolio .pending-title { clip-path: inset(0 100% 0 0); }
 }
 
-@media print, (prefers-reduced-motion: reduce) {
+@media print {
   .portfolio .scramble { display: none; }
   .portfolio :is(#role, #work-title) img { clip-path: none !important; }
 }
@@ -295,7 +295,7 @@ body {
   from { opacity: 0; transform: translateY(8px); }
 }
 
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media screen and (scripting: enabled) {
   .portfolio #work-title:has(.pending-title) + .work-list:not(:focus-within) {
     opacity: 0;
     pointer-events: none;
@@ -306,7 +306,7 @@ body {
   .portfolio .work-list > :nth-child(n + 3) { --arrival-delay: 80ms; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen {
   /* Match the role title's 19 ticks at 55ms each. */
   .portfolio .profile > * {
     --arrival-delay: 0ms;

@@ -41,12 +41,11 @@ export default function ScrambleTitle({ name, onScroll = false }) {
 
   useEffect(() => {
     const target = image.current.parentElement;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let started = false;
     let timer;
 
     function play() {
-      if (started || motion.matches) return;
+      if (started) return;
       started = true;
       if (onScroll) stopWatchingPosition();
       let tick = 0;
@@ -74,29 +73,9 @@ export default function ScrambleTitle({ name, onScroll = false }) {
       window.removeEventListener("resize", checkPosition);
     }
 
-    function stop() {
-      if (onScroll) stopWatchingPosition();
-      clearInterval(timer);
-      timer = null;
-    }
-
-    function syncMotion() {
-      stop();
-      if (motion.matches) {
-        setFrame(null);
-        return;
-      }
-      if (!onScroll) play();
-      else if (!started) {
-        setFrame(-1);
-        window.addEventListener("scroll", checkPosition, { passive: true });
-        window.addEventListener("resize", checkPosition);
-        checkPosition();
-      }
-    }
     let disposed = false;
     async function start() {
-      if (!motion.matches && document.fonts) {
+      if (document.fonts) {
         try {
           await document.fonts.load('500 180px "Asta Sans"', symbolsFor(180));
         } catch {
@@ -104,14 +83,17 @@ export default function ScrambleTitle({ name, onScroll = false }) {
           return;
         }
       }
-      if (!disposed) syncMotion();
+      if (disposed) return;
+      if (!onScroll) return play();
+      window.addEventListener("scroll", checkPosition, { passive: true });
+      window.addEventListener("resize", checkPosition);
+      checkPosition();
     }
     start();
-    motion.addEventListener("change", syncMotion);
     return () => {
       disposed = true;
-      motion.removeEventListener("change", syncMotion);
-      stop();
+      if (onScroll) stopWatchingPosition();
+      clearInterval(timer);
     };
   }, [glyphs, onScroll]);
 

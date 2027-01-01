@@ -137,8 +137,7 @@ function SelectedWorks() {
 }
 
 function scrollToTop(event) {
-  if (!event.detail || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!event.detail || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   if (window.location.hash !== "#top") {
     window.history.pushState(window.history.state, "", "#top");
